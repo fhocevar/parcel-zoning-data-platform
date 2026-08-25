@@ -1,0 +1,10 @@
+fastapi<1,>=0.116
+uvicorn[standard]<1,>=0.35
+httpx<1,>=0.28
+psycopg[binary]<4,>=3.2
+pydantic-settings<3,>=2.10
+shapely<3,>=2.1
+
+[dev]
+pytest<9,>=8.4
+pytest-asyncio<2,>=1.1

@@ -1,0 +1,1 @@
+SELECT p.source_id,COALESCE(p.area_group,z.zoning_code,'UNSPECIFIED') area,z.zoning_code,z.zoning_name,ST_Area(p.geom::geography)/4046.8564224 lot_acres FROM parcels p JOIN parcel_zoning_assignment a ON a.parcel_id=p.id JOIN zoning z ON z.id=a.zoning_id WHERE z.is_residential AND ST_Area(p.geom::geography)/4046.8564224>1.0 ORDER BY lot_acres DESC;

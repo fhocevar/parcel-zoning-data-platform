@@ -1,0 +1,1 @@
+WITH pt AS(SELECT ST_SetSRID(ST_MakePoint(:lon,:lat),4326)::geography g) SELECT COUNT(*) parcel_count,AVG(ST_Area(p.geom::geography)/4046.8564224) average_lot_acres FROM parcels p,pt WHERE ST_DWithin(p.geom::geography,pt.g,1000);
